@@ -13,3 +13,11 @@ config_version=5
 config/name="SIO Card Game"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
+
+[autoload]
+
+CardGlobal="*uid://di2oxtaq5vhmh"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/simple_cards/plugin.cfg")
