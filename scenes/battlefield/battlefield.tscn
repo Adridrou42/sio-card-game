@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://e5wbmoflsr5w"]
 
 [ext_resource type="Script" uid="uid://cnpdfslo3qrr5" path="res://scriptes/functions/battlefield_manager.gd" id="1_viou7"]
-[ext_resource type="PackedScene" uid="uid://cpxlknujhmeft" path="res://scenes/Battlefield/battlefield_tile.tscn" id="2_dlu5u"]
+[ext_resource type="PackedScene" uid="uid://cpxlknujhmeft" path="res://scenes/battlefield/battlefield_tile.tscn" id="2_dlu5u"]
 [ext_resource type="Script" uid="uid://djphos4s3mequ" path="res://scriptes/functions/mouse_3d.gd" id="3_ub66c"]
 
 [node name="Battlefield" type="Node3D" unique_id=29624556 node_paths=PackedStringArray("camera")]

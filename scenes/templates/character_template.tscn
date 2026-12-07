@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://byne5rle1qc2l"]
+
+[ext_resource type="SpriteFrames" uid="uid://b4kamwnj8n8ph" path="res://ressources/entities/debug_man.tres" id="1_bolnm"]
+
+[node name="CharacterTemplate" type="AnimatedSprite3D" unique_id=1112389541]
+sprite_frames = ExtResource("1_bolnm")
+animation = &"victory"
