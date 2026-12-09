@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://cpxlknujhmeft"]
 
+[ext_resource type="Script" uid="uid://bo1j8jfmyyj63" path="res://scriptes/functions/tile_functions.gd" id="1_vo5si"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u401m"]
 transparency = 1
+emission_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_c0e0i"]
 material = SubResource("StandardMaterial3D_u401m")
-size = Vector3(0.8, 0.1, 0.8)
+size = Vector3(0.9, 0.1, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c0e0i"]
 size = Vector3(0.8, 0.1, 0.8)
 
 [node name="BattlefieldTile" type="StaticBody3D" unique_id=264945579]
+script = ExtResource("1_vo5si")
 metadata/tile_position = {}
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=654324724]

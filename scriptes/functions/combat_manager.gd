@@ -7,9 +7,20 @@ extends Node
 @export var player: Node
 @export var enemy: Node
 
+## Objet actuellement survolé à la souris (renseigné par mouse_3d.gd).
+## Sert de cible par défaut quand aucune n'est fournie à play_card().
+var hovered_target: Node = null
+
+
+## Reçoit la cible survolée par la souris (null quand plus rien n'est survolé).
+## À connecter au signal hovered_target_changed de la caméra (mouse_3d.gd).
+func set_hovered_target(target: Node) -> void:
+	hovered_target = target
+
 
 ## Vérifie le coût, dépense l'énergie puis applique les effets de la carte.
-func play_card(card: CardBase) -> void:
+## `target` est optionnel : à défaut, on utilise la cible survolée puis l'ennemi.
+func play_card(card: CardBase, target: Node = null) -> void:
 	if card == null:
 		return
 	if not is_instance_valid(player):
@@ -24,5 +35,12 @@ func play_card(card: CardBase) -> void:
 	# Dépense l'énergie.
 	player.set("energy", current_energy - card.energy_cost)
 
+	# Résout la cible : paramètre explicite > objet survolé > ennemi par défaut.
+	var final_target: Node = target
+	if not is_instance_valid(final_target):
+		final_target = hovered_target
+	if not is_instance_valid(final_target):
+		final_target = enemy
+
 	# Applique les effets de la carte.
-	card.play(player, enemy, self)
+	card.play(player, final_target, self)

@@ -2,7 +2,27 @@
 
 [ext_resource type="Script" uid="uid://cnpdfslo3qrr5" path="res://scriptes/functions/battlefield_manager.gd" id="1_viou7"]
 [ext_resource type="PackedScene" uid="uid://cpxlknujhmeft" path="res://scenes/battlefield/battlefield_tile.tscn" id="2_dlu5u"]
-[ext_resource type="Script" uid="uid://djphos4s3mequ" path="res://scriptes/functions/mouse_3d.gd" id="3_ub66c"]
+[ext_resource type="Texture2D" uid="uid://g1uhfj7m1clk" path="res://ressources/images/textures/grass/grass_BaseColor.png" id="3_stskl"]
+[ext_resource type="Texture2D" uid="uid://qlh73kr44xed" path="res://ressources/images/textures/grass/grass_AmbientOcclusion.png" id="4_4ok02"]
+[ext_resource type="Texture2D" uid="uid://bpts4yjh1crxk" path="res://ressources/images/textures/grass/grass_Height.png" id="5_e5smb"]
+[ext_resource type="Texture2D" uid="uid://bens1efo71i6w" path="res://ressources/images/textures/grass/grass_Normal.png" id="6_f4bwg"]
+[ext_resource type="Texture2D" uid="uid://cppstihiopu1i" path="res://ressources/images/textures/grass/grass_Roughness.png" id="7_yttjq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6xkt"]
+albedo_texture = ExtResource("3_stskl")
+roughness_texture = ExtResource("7_yttjq")
+normal_enabled = true
+normal_texture = ExtResource("6_f4bwg")
+ao_enabled = true
+ao_texture = ExtResource("4_4ok02")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("5_e5smb")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_c0e0i"]
+material = SubResource("StandardMaterial3D_b6xkt")
+size = Vector2(40, 40)
 
 [node name="Battlefield" type="Node3D" unique_id=29624556 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_viou7")
@@ -11,4 +31,11 @@ camera = NodePath("Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1727011570]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.86602545, 0.49999997, 5, 4, 5.975)
-script = ExtResource("3_ub66c")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1488005359]
+transform = Transform3D(1, 0, 0, 0, 0.50863075, 0.86098474, 0, -0.86098474, 0.50863075, 0, 44.791885, 29.983297)
+light_energy = 0.8
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1065662985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12)
+mesh = SubResource("PlaneMesh_c0e0i")
