@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dyrnq783yqxr6"]
 
+[ext_resource type="Texture2D" uid="uid://cqi2dpiaake3l" path="res://ressources/images/interfaces/title.png" id="1_4fbtq"]
+
 [node name="MainMenu" type="Control" unique_id=327119484]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,25 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CreditsButton" type="Button" parent="." unique_id=333281531]
+layout_mode = 0
+offset_right = 63.0
+offset_bottom = 31.0
+text = "Crédits"
+
+[node name="Title" type="TextureRect" parent="." unique_id=2112187367]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 272.0
+offset_top = 24.0
+offset_right = 1168.0
+offset_bottom = 1424.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_4fbtq")
+expand_mode = 1
+stretch_mode = 5
