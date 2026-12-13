@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://byne5rle1qc2l"]
+
+[ext_resource type="SpriteFrames" uid="uid://b4kamwnj8n8ph" path="res://ressources/entities/debug_man.tres" id="1_bak0o"]
+[ext_resource type="Script" uid="uid://dk4rskvanv1v1" path="res://scriptes/functions/entity_manager.gd" id="2_1ma71"]
+
+[node name="EntityTemplate" type="AnimatedSprite3D" unique_id=1112389541]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+sprite_frames = ExtResource("1_bak0o")
+animation = &"victory"
+script = ExtResource("2_1ma71")

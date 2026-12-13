@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var battlefield_tile: PackedScene
+@export var entity: PackedScene
 @export var camera: Camera3D
 
 var battlefield: Array = []
@@ -19,6 +20,10 @@ var hovered_tile = null
 var previous_hovered_tile = null
 var selected_tile = null
 
+@onready var camera_default_orientation := camera.rotation_degrees
+var camera_rotation_coef: float = 0.01
+var camera_rotation_smoothing: float = 2
+
 
 func _ready() -> void:
 	# Dessine le terrain
@@ -30,10 +35,18 @@ func _ready() -> void:
 				tile_color = colors["you"]
 			if x + 1 > battlefield_size[0] - battlefield_appear_zone:
 				tile_color = colors["ennemies"]
-			battlefield[z].append(instanciate_tile(x, z, tile_color))
+				
+			battlefield[z].append({
+				"tile" : instanciate_tile(x, z, tile_color),
+				"on_top" : null})
+				
+	add_entity(1, 2)
 
 
 func _process(delta: float) -> void:
+	# Orientation de la caméra en fonction de la souris
+	following_mouse_camera(delta)
+	
 	# Détection des tuiles avec la souris
 	hover_tiles()
 	
@@ -66,6 +79,17 @@ func instanciate_tile(x, z, color) -> StaticBody3D:
 	return tile
 	
 	
+func add_entity(position_x: int, position_z: int) -> void:
+	# Ajoute une entité
+	var this_entity = entity.instantiate()
+	battlefield[2][1]["on_top"] = entity.instantiate()
+	get_tree().current_scene.add_child(this_entity)
+	
+	# Définit ses attributs
+	this_entity.position = Vector3(position_x, 1, position_z)
+	
+	
+	
 func hover_tiles():
 	# Convertion des positions de la souris en Vector3
 	var mouse_position := camera.get_viewport().get_mouse_position()
@@ -81,3 +105,20 @@ func hover_tiles():
 		hovered_tile = space_state.collider
 	else:
 		hovered_tile = null
+
+
+
+func following_mouse_camera(delta: float) -> void:
+	# Récupération des données
+	var mouse_position := camera.get_viewport().get_mouse_position()
+	var camera_size := camera.get_viewport().get_visible_rect().size
+	
+	# Définition de l'orientation de la caméra
+	var target_rotation := Vector3(
+		camera_default_orientation.x - (mouse_position.y - (camera_size.y / 2)) * camera_rotation_coef,
+		camera_default_orientation.y - (mouse_position.x - (camera_size.x / 2)) * camera_rotation_coef,
+		camera_default_orientation.z
+	)
+	camera.rotation_degrees = camera.rotation_degrees.lerp(
+		target_rotation, camera_rotation_smoothing * delta
+	)

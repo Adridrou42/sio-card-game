@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnpdfslo3qrr5" path="res://scriptes/functions/battlefield_manager.gd" id="1_viou7"]
 [ext_resource type="PackedScene" uid="uid://cpxlknujhmeft" path="res://scenes/battlefield/battlefield_tile.tscn" id="2_dlu5u"]
+[ext_resource type="PackedScene" uid="uid://byne5rle1qc2l" path="res://scenes/templates/entity_template.tscn" id="3_4ok02"]
 [ext_resource type="Texture2D" uid="uid://g1uhfj7m1clk" path="res://ressources/images/textures/grass/grass_BaseColor.png" id="3_stskl"]
 [ext_resource type="Texture2D" uid="uid://qlh73kr44xed" path="res://ressources/images/textures/grass/grass_AmbientOcclusion.png" id="4_4ok02"]
 [ext_resource type="Texture2D" uid="uid://bpts4yjh1crxk" path="res://ressources/images/textures/grass/grass_Height.png" id="5_e5smb"]
@@ -27,10 +28,11 @@ size = Vector2(40, 40)
 [node name="Battlefield" type="Node3D" unique_id=29624556 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_viou7")
 battlefield_tile = ExtResource("2_dlu5u")
+entity = ExtResource("3_4ok02")
 camera = NodePath("Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1727011570]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.86602545, 0.49999997, 5, 4, 5.975)
+transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071069, 0, -0.7071069, 0.7071067, 5, 3, 6.975)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1488005359]
 transform = Transform3D(1, 0, 0, 0, 0.50863075, 0.86098474, 0, -0.86098474, 0.50863075, 0, 44.791885, 29.983297)

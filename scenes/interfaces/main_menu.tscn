@@ -1,6 +1,44 @@
 [gd_scene format=3 uid="uid://dyrnq783yqxr6"]
 
 [ext_resource type="Texture2D" uid="uid://cqi2dpiaake3l" path="res://ressources/images/interfaces/title.png" id="1_4fbtq"]
+[ext_resource type="FontFile" uid="uid://nf2o64bv4k22" path="res://ressources/fonts/Tektur-Medium.ttf" id="2_g3n4g"]
+
+[sub_resource type="Gradient" id="Gradient_g3n4g"]
+colors = PackedColorArray(0.32, 0, 0.24, 1, 0.2566667, 0, 0.55, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c0e0i"]
+gradient = SubResource("Gradient_g3n4g")
+fill = 1
+fill_from = Vector2(0.5, 0.90000004)
+fill_to = Vector2(0, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikg6f"]
+bg_color = Color(0.8499999, 0, 1, 0.25882354)
+border_width_bottom = 2
+border_color = Color(0.29803923, 0, 0.9411765, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smco1"]
+bg_color = Color(0.45899996, 0, 0.54, 0.25882354)
+border_width_bottom = 2
+border_color = Color(0.94, 0.8616666, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3n4g"]
+bg_color = Color(0.8509804, 0, 1, 0.25882354)
+border_width_bottom = 2
+border_color = Color(0.9411765, 0.8627451, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 6
+corner_detail = 1
 
 [node name="MainMenu" type="Control" unique_id=327119484]
 layout_mode = 3
@@ -10,11 +48,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CreditsButton" type="Button" parent="." unique_id=333281531]
-layout_mode = 0
-offset_right = 63.0
-offset_bottom = 31.0
-text = "Crédits"
+[node name="Background" type="TextureRect" parent="." unique_id=59747011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_c0e0i")
 
 [node name="Title" type="TextureRect" parent="." unique_id=2112187367]
 layout_mode = 1
@@ -31,3 +72,39 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_4fbtq")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="PlayButton" type="Button" parent="." unique_id=333281531]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 352.0
+offset_right = 1024.0
+offset_bottom = 383.0
+theme_override_fonts/font = ExtResource("2_g3n4g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ikg6f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_smco1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g3n4g")
+text = "Jouer"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=351874096]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 400.0
+offset_right = 1024.0
+offset_bottom = 431.0
+theme_override_fonts/font = ExtResource("2_g3n4g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ikg6f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_smco1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g3n4g")
+text = "Paramètres"
+
+[node name="CreditsButton" type="Button" parent="." unique_id=2030557453]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 448.0
+offset_right = 1024.0
+offset_bottom = 479.0
+theme_override_fonts/font = ExtResource("2_g3n4g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ikg6f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_smco1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g3n4g")
+text = "Crédits"
