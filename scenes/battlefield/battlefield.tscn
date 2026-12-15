@@ -32,7 +32,7 @@ entity = ExtResource("3_4ok02")
 camera = NodePath("Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1727011570]
-transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071069, 0, -0.7071069, 0.7071067, 5, 3, 6.975)
+transform = Transform3D(1, 0, 0, 0, 0.69068944, 0.7231515, 0, -0.7231515, 0.69068944, 5, 3, 5.975)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1488005359]
 transform = Transform3D(1, 0, 0, 0, 0.50863075, 0.86098474, 0, -0.86098474, 0.50863075, 0, 44.791885, 29.983297)

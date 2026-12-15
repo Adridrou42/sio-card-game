@@ -1,5 +1,7 @@
 extends Node3D
 
+const battlefield_functions = preload("res://scriptes/functions/battlefield_functions.gd")
+
 @export var battlefield_tile: PackedScene
 @export var entity: PackedScene
 @export var camera: Camera3D
@@ -57,6 +59,15 @@ func _process(delta: float) -> void:
 		if hovered_tile != null:
 			hovered_tile.change_light(Color(0.6, 0.6, 0.6, 1.0))
 		previous_hovered_tile = hovered_tile
+	
+	# Sélection de la tuile
+	if Input.is_action_just_pressed("action") \
+		and hovered_tile != null\
+		and battlefield[hovered_tile.get_meta("tile_position")["z"]][hovered_tile.get_meta("tile_position")["x"]]["on_top"] != null:
+		selected_tile = hovered_tile
+		var active_tiles: Array = battlefield_functions.simple_movement(battlefield, [selected_tile.get_meta("tile_position")["x"], selected_tile.get_meta("tile_position")["z"]], 2)
+		for tile in active_tiles:
+			battlefield[tile[1]][tile[0]]["tile"].change_light(Color(0.0, 0.2, 1.0, 1.0))
 
 
 func instanciate_tile(x, z, color) -> StaticBody3D:
