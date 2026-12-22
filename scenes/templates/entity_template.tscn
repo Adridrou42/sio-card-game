@@ -3,8 +3,25 @@
 [ext_resource type="SpriteFrames" uid="uid://b4kamwnj8n8ph" path="res://ressources/entities/debug_man.tres" id="1_bak0o"]
 [ext_resource type="Script" uid="uid://dk4rskvanv1v1" path="res://scriptes/functions/entity_manager.gd" id="2_1ma71"]
 
+[sub_resource type="Gradient" id="Gradient_bak0o"]
+offsets = PackedFloat32Array(0, 0.63421285, 0.80854464, 1)
+colors = PackedColorArray(0, 0, 0, 0.78431374, 0, 0, 0, 0.69411767, 1, 1, 1, 0.5176471, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c0e0i"]
+gradient = SubResource("Gradient_bak0o")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
 [node name="EntityTemplate" type="AnimatedSprite3D" unique_id=1112389541]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 sprite_frames = ExtResource("1_bak0o")
 animation = &"victory"
 script = ExtResource("2_1ma71")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=824816477]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2, 0)
+texture = SubResource("GradientTexture2D_c0e0i")

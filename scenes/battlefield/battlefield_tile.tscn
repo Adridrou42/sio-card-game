@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://cpxlknujhmeft"]
 
 [ext_resource type="Script" uid="uid://bo1j8jfmyyj63" path="res://scriptes/functions/tile_functions.gd" id="1_vo5si"]
+[ext_resource type="Texture2D" uid="uid://cassipyohv3vp" path="res://ressources/images/textures/tile_texture.png" id="2_uwgxg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u401m"]
 transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("2_uwgxg")
 emission_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_c0e0i"]
 material = SubResource("StandardMaterial3D_u401m")
-size = Vector3(0.9, 0.1, 0.9)
+size = Vector3(0.9, 0.2, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c0e0i"]
 size = Vector3(0.8, 0.1, 0.8)

@@ -14,3 +14,4 @@ static func simple_movement(battlefield: Array, position: Array[int], distance: 
 				availables_tiles.append([pos["x"], pos["z"]])
 	# Retour de la liste
 	return availables_tiles
+	
