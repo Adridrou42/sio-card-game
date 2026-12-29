@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bpts4yjh1crxk" path="res://ressources/images/textures/grass/grass_Height.png" id="5_e5smb"]
 [ext_resource type="Texture2D" uid="uid://bens1efo71i6w" path="res://ressources/images/textures/grass/grass_Normal.png" id="6_f4bwg"]
 [ext_resource type="Texture2D" uid="uid://cppstihiopu1i" path="res://ressources/images/textures/grass/grass_Roughness.png" id="7_yttjq"]
+[ext_resource type="FontFile" uid="uid://nf2o64bv4k22" path="res://ressources/fonts/Tektur-Medium.ttf" id="9_e5smb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6xkt"]
 albedo_texture = ExtResource("3_stskl")
@@ -25,6 +26,33 @@ uv1_scale = Vector3(10, 10, 10)
 material = SubResource("StandardMaterial3D_b6xkt")
 size = Vector2(40, 40)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4bwg"]
+bg_color = Color(0.8499999, 0, 1, 0.25882354)
+border_width_bottom = 2
+border_color = Color(0.29803923, 0, 0.9411765, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yttjq"]
+bg_color = Color(0.45899996, 0, 0.54, 0.25882354)
+border_width_bottom = 2
+border_color = Color(0.94, 0.8616666, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhs4e"]
+bg_color = Color(0.8509804, 0, 1, 0.25882354)
+border_width_bottom = 2
+border_color = Color(0.9411765, 0.8627451, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 6
+corner_detail = 1
+
 [node name="Battlefield" type="Node3D" unique_id=29624556 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_viou7")
 battlefield_tile = ExtResource("2_dlu5u")
@@ -41,3 +69,47 @@ light_energy = 0.8
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1065662985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4.3301525)
 mesh = SubResource("PlaneMesh_c0e0i")
+
+[node name="HUD" type="Control" parent="." unique_id=1619897637]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MovementButton" type="Button" parent="HUD" unique_id=365874257]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.33333334
+anchor_top = 0.7407407
+anchor_right = 0.44444445
+anchor_bottom = 0.78858024
+offset_top = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("9_e5smb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4bwg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yttjq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhs4e")
+text = "Déplacement"
+metadata/_edit_use_anchors_ = true
+
+[node name="AttackButton" type="Button" parent="HUD" unique_id=1088141173]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -168.0
+offset_right = 192.0
+offset_bottom = -137.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("9_e5smb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f4bwg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yttjq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhs4e")
+text = "Attaque"
